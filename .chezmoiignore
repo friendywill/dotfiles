@@ -1,5 +1,7 @@
 # Base Ignores
 README.md
+CLAUDE.md
+CLAUDE-HISTORY.md
 scripts/
 testing/
 Brewfile
