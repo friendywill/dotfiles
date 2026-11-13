@@ -2,7 +2,6 @@
 README.md
 scripts/
 testing/
-run_onchange_submodules.sh
 Brewfile
 Brewfile.lock.json
 ./LICENSE.md
