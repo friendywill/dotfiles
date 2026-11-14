@@ -197,3 +197,66 @@ no `~/.deno` on this machine.
 
 Branched because was on default branch. To land on master:
 `git checkout master && git merge --ff-only cleanup/stale-refs-and-zsh-fixes`
+
+### Prompt 7
+
+> merge it into master, then lets do the nvim consolidation
+
+### Response 7
+
+Merged. Consolidation done in source state. Not committed, nothing applied —
+apply needs your go (it deletes real dir in `~`).
+
+**Merge**
+
+- master fast-forwarded to `b111f97` (includes your
+  `chore(neovim): remove unused nvim config`). Merged branch deleted. Ahead of
+  origin by 5, not pushed.
+
+**Consolidation**
+
+- `AppData/Local/nvim/` → `dot_config/nvim/` (`git mv`, 30 renames, staged).
+  One real copy, `~/.config/nvim` on both OSes.
+- `AppData/Local/symlink_nvim.tmpl` — new. On Windows makes
+  `%LOCALAPPDATA%\nvim` symlink → `~/.config/nvim`. Works whether nvim
+  started from zsh (`XDG_CONFIG_HOME` set by zshrc) or PowerShell (not set).
+  No global env var needed.
+- `.chezmoiignore` — dropped Windows ignore of `.config/nvim/`. `AppData`
+  still ignored off Windows.
+- `CLAUDE.md` layout table + `README.md` Windows note (Developer Mode needed
+  for symlink; enabled on this machine).
+
+**Found on this machine**
+
+- `~/.config/nvim` already manual symlink → `AppData/Local/nvim` (made
+  2026-04-24). New layout reverses direction.
+- Three plugin files only in `~`, never in repo: `claude.lua`, `conform.lua`,
+  `typscripts.lua`. Apply would delete them with old dir. Copied into
+  `dot_config/nvim/lua/plugins/`, left untracked — keep or drop before commit.
+  No secrets by grep.
+
+**Verified**
+
+- Source copy now byte-identical to live config (`lua/`, `init.lua`,
+  `lazy-lock.json`, `lazyvim.json`, `stylua.toml`).
+- Headless nvim pointed at source copy: loads, 64 plugins.
+- `chezmoi diff` plan: `.config/nvim` symlink → real dir + files;
+  `AppData/Local/nvim` dir → symlink `C:/Users/friendywill/.config/nvim`.
+- Not verified: Linux side. No docker here.
+
+**To apply here (Windows)**
+
+```sh
+cp -r ~/AppData/Local/nvim ~/nvim-backup
+chezmoi apply ~/.config/nvim ~/AppData/Local/nvim
+```
+
+chezmoi will prompt "has changed since chezmoi last wrote it" — answer
+overwrite. `chezmoi apply -n` hangs non-interactive for same reason.
+
+**Linux machines**
+
+- Run `rm -rf ~/.config/nvim` once before first apply. Old kickstart plugin
+  specs still sit there; LazyVim would load them.
+
+Want me run apply (with backup), or commit first?
