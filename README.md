@@ -17,6 +17,10 @@ For Linux:
 
 or for Windows:
 > NOTE: This is yet to be completed, some unlisted manual steps are required.
+>
+> Enable Developer Mode first (Settings > System > For developers) so chezmoi
+> can create the Neovim symlink (`%LOCALAPPDATA%\nvim` -> `~/.config/nvim`)
+> without admin rights.
 
 ```ps1
 iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '$HOME/.local/bin' -- `

@@ -8,8 +8,6 @@ Brewfile
 Brewfile.lock.json
 ./LICENSE.md
 
-{{ if eq .chezmoi.os "windows" }}
-.config/nvim/
-{{ else }}
-./AppData
+{{ if ne .chezmoi.os "windows" }}
+AppData
 {{ end }}

@@ -40,7 +40,8 @@ Linux smoke test: `docker compose -f testing/docker-compose.yaml run ubuntu`
 | `dot_zshrc`, `dot_p10k.zsh`, `dot_zsh/` | `~/.zshrc`, ... | zsh + powerlevel10k |
 | `dot_wezterm.lua` | `~/.wezterm.lua` | |
 | `dot_config/{gh,lazygit,tmux,tuios}/` | `~/.config/...` | |
-| `AppData/Local/nvim/` | `%LOCALAPPDATA%\nvim` | Neovim (LazyVim) — the active config |
+| `dot_config/nvim/` | `~/.config/nvim` | Neovim (LazyVim) — single copy for both OSes |
+| `AppData/Local/symlink_nvim.tmpl` | `%LOCALAPPDATA%\nvim` | Windows only: symlink to `~/.config/nvim` (needs Developer Mode) |
 | `AppData/Local/Packages/Microsoft.WindowsTerminal_*/` | Windows Terminal settings | |
 | `AppData/Roaming/jesseduffield/lazygit/` | lazygit on Windows | |
 | `scripts/`, `testing/`, `Brewfile`, `README.md` | not deployed | listed in `.chezmoiignore` |
