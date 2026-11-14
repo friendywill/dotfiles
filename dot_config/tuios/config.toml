@@ -153,9 +153,9 @@ master_ratio = 50
 scroll_column_width = 55
 scroll_column_max = 90
 zoom_size = 95
-panel_padding = 1
+panel_padding = 0
 clock_format = '15:04:05'
-dim_unfocused = 0
+dim_unfocused = 50
 dim_multifocus = false
 background = 'off'
 pane_background = ''
@@ -202,14 +202,21 @@ warning_duration = 0
 error_duration = 0
 
 [notifications.agent]
-sound_mode = ''
-command = ''
-quiet_hours = ''
+enabled = true
+notify = true              # notification in the terminal you are using
+dock = true                # clickable message in the dock
+sound = false
+sound_mode = "audio"       # audio, bell or both
+suppress_focused = true    # nothing for the pane you are looking at
+settle_seconds = 2         # drop the alert if the state changes within this time
+command = ""
 
 [notifications.agent.states]
-[notifications.agent.sounds]
-done = ''
-needs_input = ''
+needs_input = true
+errored = true
+done = true
+idle = false
+working = false
 
 [notifications.mail]
 [keybindings]
