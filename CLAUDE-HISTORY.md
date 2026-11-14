@@ -260,3 +260,64 @@ overwrite. `chezmoi apply -n` hangs non-interactive for same reason.
   specs still sit there; LazyVim would load them.
 
 Want me run apply (with backup), or commit first?
+
+### Prompt 8
+
+> commit first, then run the apply with backup
+
+### Response 8
+
+Committed, backed up, applied. Consolidation live on this machine. Not
+pushed.
+
+**Commits** (branch `refactor/nvim-single-config`, not master)
+
+1. `d5a7435 refactor(neovim): use a single config for Windows and Linux` —
+   30 renames, `symlink_nvim.tmpl`, `.chezmoiignore`, `CLAUDE.md`, `README.md`
+2. `191ae99 feat(neovim): track claudecode, conform and typescript-tools
+   specs` — the three files found only in `~`. Separate commit so easy to
+   drop if unwanted.
+3. `4f4d7dc docs: update prompt history`
+
+Land on master:
+`git checkout master && git merge --ff-only refactor/nvim-single-config`
+
+**Apply**
+
+- Backup: `~/nvim-backup` (33 files, verified identical to live before
+  apply).
+- Ran `chezmoi apply --force` on only `~/.config/nvim` and
+  `~/AppData/Local/nvim`. `--force` to skip "changed since last wrote"
+  prompt. Exit 0. `.zshrc` not applied.
+
+**Verified after apply**
+
+- `~/.config/nvim` — real dir, 33 files, identical to backup.
+- `~/AppData/Local/nvim` — symlink → `~/.config/nvim`.
+- `chezmoi status` — only ` M .zshrc` left.
+- nvim from zsh-style env (XDG set): config `~\.config\nvim`, 64 plugins, no
+  errors.
+- 5 nvim sessions were open during apply — unaffected, no restart needed.
+
+**Pre-existing bug found (not from consolidation)**
+
+nvim started without XDG vars (PowerShell, GUI) errors at startup:
+
+```
+lua/config/lazy.lua:64: attempt to call method 'get_install_path' (a nil value)
+```
+
+- Reproduced with backup config too, so not caused by move.
+- Cause: two separate plugin installs. zsh uses `~/.local/share/nvim-data`,
+  PowerShell uses `~/AppData/Local/nvim-data` — different plugin versions.
+  `lazy.lua:64` calls mason `get_install_path()`, missing in mason version
+  installed in second one.
+- Not touched.
+
+**Loose ends**
+
+- `~/nvim-backup` — delete when happy.
+- `dot_config/tuios/config.toml` modified — yours, left alone.
+- This history entry staged, not committed.
+- Linux still unverified; `rm -rf ~/.config/nvim` once before first apply
+  there.
