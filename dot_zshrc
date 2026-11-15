@@ -5,7 +5,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-fpath=(~/.zsh/completions $fpath)
+fpath=(~/.zsh ~/.zsh/completions $fpath)
 
 # XDG Config
 # User-specific data files
@@ -39,9 +39,6 @@ export ZSH_THEME="powerlevel10k/powerlevel10k"
 export ZSH="$HOME/.oh-my-zsh"
 
 source $ZSH/oh-my-zsh.sh
-
-# Add deno completions to search path
-if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/zsh/completions:$FPATH"; fi
 
 pixi_activate() {
   local hook
@@ -102,15 +99,14 @@ fi
 export VENV_DIR=$XDG_DATA_HOME/venv/
 
 # pnpm
-export PNPM_HOME="~/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
-if [ -d ~/.deno/env ]; then
-    . "~/.deno/env"
-    fpath=(~/.zsh $fpath)
+if [ -f ~/.deno/env ]; then
+    . ~/.deno/env
 fi
 
 if [ -d ~/.local/share/miniforge3/bin ]; then

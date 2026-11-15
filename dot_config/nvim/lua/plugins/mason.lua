@@ -6,6 +6,7 @@ return {
       "fixjson",
       "yamlfmt",
       "black",
+      "tree-sitter-cli",
       "docformatter",
       "basedpyright",
       "isort",
