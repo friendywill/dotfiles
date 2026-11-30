@@ -162,6 +162,8 @@ pane_background = ''
 desktop_background = ''
 window_chrome_background = ''
 dock_background = ''
+animation_speed = 200
+theme_transition = "none"
 
 [appearance.scrollbar]
 style = 'track'
@@ -620,3 +622,6 @@ dim = 60
 
 [dock]
 [dock.clock]
+
+[agents]
+enabled = true
