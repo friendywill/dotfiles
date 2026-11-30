@@ -1,0 +1,16 @@
+version = 1
+
+[envs.pixi-audit]
+channels = ["https://prefix.dev/prefix-dev/prefix-labs"]
+dependencies = { pixi-audit = "*" }
+exposed = { pixi-audit = "pixi-audit" }
+
+[envs.sqlfluff]
+channels = ["conda-forge"]
+dependencies = { sqlfluff = "*" }
+exposed = { sqlfluff = "sqlfluff" }
+
+[envs.gita]
+channels = ["conda-forge"]
+dependencies = { gita = "*" }
+exposed = { gita = "gita" }
