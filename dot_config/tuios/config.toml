@@ -113,8 +113,9 @@
 # `tuios list-dock-components` says which and why.
 # ============================================================================
 
+
 [appearance]
-border_style = 'rounded'
+border_style = "rounded"
 zen_mode = 'always'
 links = 'marked'
 hide_window_buttons = true
@@ -131,12 +132,12 @@ preferred_shell = 'zsh'
 motion = 'full'
 modal_dim = 45
 whichkey_position = ''
-window_title_position = 'hidden'
+window_title_position = "top"
 hide_clock = false
 show_clock = true
 show_cpu = true
 show_ram = true
-theme = 'catppuccin_mocha'
+theme = "catppuccin_mocha"
 shared_borders = true
 border_focused_color = ''
 border_unfocused_color = ''
@@ -153,7 +154,7 @@ master_ratio = 50
 scroll_column_width = 55
 scroll_column_max = 90
 zoom_size = 95
-panel_padding = 0
+panel_padding = 2
 clock_format = '15:04:05'
 dim_unfocused = 50
 dim_multifocus = false
@@ -164,6 +165,12 @@ window_chrome_background = ''
 dock_background = ''
 animation_speed = 200
 theme_transition = "none"
+frame_panels = false
+pane_overlays = true
+window_title_style = "plain"
+window_title_align = "auto"
+link_click = "ctrl"
+session_border = false
 
 [appearance.scrollbar]
 style = 'track'
@@ -621,6 +628,7 @@ alphabet = 'asdfghjkl'
 dim = 60
 
 [dock]
+left = ["mode", "workspaces", "session"]
 [dock.clock]
 
 [agents]
